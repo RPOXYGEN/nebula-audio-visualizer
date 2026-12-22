@@ -11,6 +11,9 @@ let data;
 let waveformData;
 let visualizerMode = "mirrored";
 
+const heavenBtn = document.getElementById("heavenBtn");
+const musicInfo = document.getElementById("musicInfo");
+
 const mirroredBtn = document.getElementById("mirroredBtn");
 const waveformBtn = document.getElementById("waveformBtn");
 const orbBtn = document.getElementById("orbBtn");
@@ -36,10 +39,32 @@ let explosionCooldown = 0;
 let discoPulse = 0;
 let animationStarted = false;
 
+let currentTrack = "heaven";
+
 file.onchange = () => {
     if (!file.files.length) return;
 
+    currentTrack = "custom";
+
     audio.src = URL.createObjectURL(file.files[0]);
+    audio.load();
+
+    musicInfo.classList.remove("active");
+};
+
+heavenBtn.onclick = async () => {
+    currentTrack = "heaven";
+
+    audio.src = "music/Heaven.wav";
+    audio.load();
+
+    musicInfo.classList.add("active");
+
+    try {
+        await audio.play();
+    } catch (error) {
+        console.log("Playback error:", error);
+    }
 };
 
 function setMode(mode) {
@@ -54,7 +79,10 @@ discoBtn.onclick = () => setMode("disco");
 
 particleSlider.oninput = () => {
     particleValue.textContent = particleSlider.value;
-    createParticles(Number(particleSlider.value));
+
+    if (data) {
+        createParticles(Number(particleSlider.value));
+    }
 };
 
 fullscreenBtn.onclick = async () => {
@@ -120,6 +148,12 @@ audio.onplay = () => {
     }
 };
 
+audio.onended = () => {
+    if (currentTrack === "heaven") {
+        musicInfo.classList.remove("active");
+    }
+};
+
 function createParticles(count) {
     const oldParticles = particles;
 
@@ -157,6 +191,11 @@ function createParticles(count) {
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (!analyzer) {
+        requestAnimationFrame(draw);
+        return;
+    }
 
     if (visualizerMode === "mirrored") {
         drawMirrored();
@@ -547,3 +586,11 @@ function drawNebulaPlanet(centerX, centerY, sound) {
     ctx.lineWidth = 2;
     ctx.stroke();
 }
+
+window.addEventListener("load", async () => {
+    try {
+        await audio.play();
+    } catch (error) {
+        console.log("Autoplay blocked by browser.");
+    }
+});

@@ -66,6 +66,53 @@ audio {
     width: min(500px, 90%);
 }
 
+.musicInfo {
+    display: none;
+    text-align: center;
+    padding: 14px 24px;
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    min-width: 230px;
+}
+
+.musicInfo.active {
+    display: block;
+}
+
+.musicInfo p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.musicInfo strong {
+    color: white;
+}
+
+.musicLinks {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.musicLinks a {
+    color: #a855f7;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.musicLinks a:hover {
+    color: #d8b4fe;
+}
+
+#heavenBtn {
+    background: #211936;
+    border-color: #8b5cf6;
+}
+
 #orbOptions {
     display: none;
     width: min(420px, 90%);
