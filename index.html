@@ -1,133 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEBULA - Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="header">
+        <h1>NEBULA</h1>
+        <p>AUDIO VISUALIZER</p>
+    </div>
+
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <button id="mirroredBtn">Mirrored Bars</button>
-    <button id="waveformBtn">Waveform</button>
-    <canvas id="canvas" width="800" height="300"></canvas>
-    
-    <script>
 
-const file = document.getElementById("file");
-const audio = document.getElementById("audio");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+    <div class="controls">
+        <button id="mirroredBtn">Mirrored Bars</button>
+        <button id="waveformBtn">Waveform</button>
+        <button id="orbBtn">Nebula Orb</button>
+        <button id="discoBtn">Disco Mode</button>
+        <button id="fullscreenBtn">Fullscreen</button>
+    </div>
 
+    <div class="visualizerStage" id="visualizerStage">
+        <div id="orbOptions">
+            <label for="particleSlider">Particle Count: <span id="particleValue">220</span></label>
+            <input type="range" id="particleSlider" min="50" max="600" value="220" step="10">
 
-let audioCtx;
-let analyzer;
-let data;
+            <label class="toggle">
+                <input type="checkbox" id="explosionToggle" checked>
+                <span>Explosion Effect</span>
+            </label>
 
-let waveformData;
-let visualizerMode = "mirrored"; 
+            <label class="toggle">
+                <input type="checkbox" id="explosionBoost">
+                <span>Explosion Boost</span>
+            </label>
+        </div>
 
-const mirroredBtn = document.getElementById("mirroredBtn");
-const waveformBtn = document.getElementById("waveformBtn");
+        <canvas id="canvas" width="1600" height="650"></canvas>
+    </div>
 
-file.onchange = () => {
-    if (!file.files.length) return;
-
-    audio.src = URL.createObjectURL(file.files[0]);
-};
-
-mirroredBtn.onclick = () => {
-    visualizerMode = "mirrored";
-};
-
-waveformBtn.onclick = () => {
-    visualizerMode = "waveform";
-};
-
-audio.onplay = () => {
-
-
-    if (!audioCtx) {
-        audioCtx = new AudioContext();
-
-        const source = audioCtx.createMediaElementSource(audio);
-        analyzer = audioCtx.createAnalyser();
-
-        source.connect(analyzer);
-        analyzer.connect(audioCtx.destination);
-
-        analyzer.fftSize = 256;
-        analyzer.smoothingTimeConstant = 0.5;
-
-        data = new Uint8Array(analyzer.frequencyBinCount);
-        waveformData = new Uint8Array(analyzer.fftSize);
-
-
-        draw();
-    }
-
-    audioCtx.resume();
-};
-
-function draw() {
-    ctx.clearRect(0,0, canvas.width, canvas.height);
-
-    if (visualizerMode === "mirrored") {
-        drawMirrored();
-    } else {
-        drawWaveform();
-    }
-
-    requestAnimationFrame(draw);
-}
-
-function drawMirrored () {
-    analyzer.getByteFrequencyData(data);
-
-    const barWidth = canvas.width / data.length;
-    const centerY = canvas.height / 2;
-
-    for (let i = 0; i < data.length; i++) {
-        const amplitude = data[i] / 255;
-        const height = amplitude * centerY;
-        const hue = 280 - amplitude * 100;
-
-        ctx.fillStyle = `hsl(${hue}, 90%, ${45 + amplitude * 20}%)`;
-
-        ctx.fillRect(
-            i* barWidth,
-            centerY - height,
-            barWidth - 1,
-            height
-       );
-       ctx.fillRect(
-            i* barWidth,
-            centerY,
-            barWidth - 1,
-            height
-       );
-    }
-}
-function drawWaveform() {
-    analyzer.getByteTimeDomainData(waveformData);
-
-    ctx.beginPath();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#8b5cf6";
-
-    for (let i = 0; i < waveformData.length; i++) {
-        const x = (i / (waveformData.length - 1)) * canvas.width;
-        const y = (waveformData[i] / 128) * (canvas.height / 2);
-
-        if (i === 0) {
-            ctx.moveTo(x, y);
-        } else {
-            ctx.lineTo(x, y);
-        }
-    }
-
-    ctx.stroke();
-}
-</script>
+    <script src="script.js"></script>
 </body>
 </html>

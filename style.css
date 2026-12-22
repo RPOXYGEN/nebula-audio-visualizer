@@ -1,0 +1,183 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    overflow-x: hidden;
+}
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 42px;
+    letter-spacing: 12px;
+    margin: 0;
+}
+
+.header p {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #888;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    padding: 12px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.06);
+    background: #211936;
+    border-color: #8b5cf6;
+    box-shadow: 0 5px 20px #8b5cf633;
+}
+
+button:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+audio {
+    width: min(500px, 90%);
+}
+
+#orbOptions {
+    display: none;
+    width: min(420px, 90%);
+    margin: 0 auto;
+    padding: 18px;
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    gap: 14px;
+}
+
+#orbOptions.active {
+    display: flex;
+    flex-direction: column;
+}
+
+#particleSlider {
+    width: 100%;
+    accent-color: #a855f7;
+    cursor: pointer;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.toggle input {
+    accent-color: #a855f7;
+    width: 17px;
+    height: 17px;
+}
+
+.visualizerStage {
+    position: relative;
+    width: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+#fullscreenBtn {
+    background: #211936;
+    border-color: #8b5cf6;
+}
+
+.visualizerStage:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.visualizerStage:fullscreen canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.visualizerStage:fullscreen #orbOptions.active {
+    display: flex;
+    position: absolute;
+    z-index: 5;
+    left: 25px;
+    bottom: 25px;
+    width: 230px;
+    margin: 0;
+    padding: 12px;
+    gap: 9px;
+    background: rgba(15, 15, 20, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.visualizerStage:fullscreen #orbOptions label {
+    font-size: 12px;
+}
+
+.visualizerStage:fullscreen #orbOptions input[type="range"] {
+    height: 5px;
+}
+
+.visualizerStage:fullscreen #orbOptions .toggle input {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 600px) {
+    .controls {
+        gap: 10px;
+    }
+
+    button {
+        padding: 10px 14px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+}
